@@ -8,9 +8,9 @@ import { google } from '@ai-sdk/google';
 
 export async function createInterview() {
   const user = await getCurrentUser();
-  
+
   if (!user) {
-    return { success: false, message: 'Please sign in to create an interview' };
+    return { success: false, message: 'Session expired. Please sign in again to create an interview.' };
   }
 
   try {
@@ -54,8 +54,8 @@ export async function createInterview() {
     const docRef = await db.collection("interviews").add(interview);
 
     return { success: true, interviewId: docRef.id };
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error creating interview:', error);
-    return { success: false, message: 'Failed to create interview' };
+    return { success: false, message: `Failed to create interview: ${error?.message || error}` };
   }
 }
